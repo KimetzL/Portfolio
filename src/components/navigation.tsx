@@ -27,6 +27,7 @@ export function Navigation() {
     { name: t.nav.about, href: "#about", width: "w-[88px]" },
     { name: t.nav.skills, href: "#skills", width: "w-[104px]" },
     { name: t.nav.projects, href: "#projects", width: "w-[88px]" },
+    { name: t.nav.recommendations, href: "#recommendations", width: "w-[136px]" },
     { name: t.nav.contact, href: "#contact", width: "w-[82px]" },
   ];
 
@@ -39,7 +40,7 @@ export function Navigation() {
 
       // Only update active section if we're not on a project page
       if (!isProjectPage) {
-        const sections = ["home", "about", "skills", "projects", "contact"];
+        const sections = ["home", "about", "skills", "projects", "recommendations", "contact"];
         const scrollPosition = window.scrollY + 100;
 
         for (const section of sections) {
