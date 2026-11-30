@@ -67,6 +67,11 @@ const getIcon = (tech: string) => {
     VPN: <Shield className="w-4 h-4" />,
     Suricata: <Shield className="w-4 h-4" />,
     "GitHub Actions": <Github className="w-4 h-4" />,
+    JavaScript: <Code className="w-4 h-4" />,
+    "Chrome Extensions MV3": <Globe className="w-4 h-4" />,
+    "Chrome Storage API": <Database className="w-4 h-4" />,
+    MutationObserver: <Zap className="w-4 h-4" />,
+    "HTML5 / CSS3": <Globe className="w-4 h-4" />,
   };
   return iconMap[tech] || <Code className="w-4 h-4" />;
 };

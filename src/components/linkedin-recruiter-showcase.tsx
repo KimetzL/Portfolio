@@ -26,7 +26,6 @@ import {
 
 /**
  * URL del video demo (YouTube embed o ruta local /videos/...).
- * Dejar vacío hasta grabar el video; al rellenarlo se renderizará el reproductor automáticamente.
  */
 const DEMO_VIDEO_URL = "https://www.youtube.com/embed/X6Z42HIilrM?rel=0";
 
