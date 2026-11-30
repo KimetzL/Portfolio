@@ -17,6 +17,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://kimetz-portfolio.vercel.app"),
   title: "Kimetz Loroño - Portfolio | Científico | Analista | Ingeniero de Datos | IT y Sistemas",
   description: "Portfolio personal de Kimetz Loroño - Científico, Analista e Ingeniero de Datos | IT y Sistemas",
   keywords: ["Kimetz Loroño", "portfolio", "data scientist", "data analyst", "data engineer", "ingeniero de datos", "IT", "sistemas", "cientifico de datos", "analista de datos", "desarrollo web"],
