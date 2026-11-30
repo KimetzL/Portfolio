@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useEffect, useState, useRef, useCallback } from "react";
-import Autoplay from "embla-carousel-autoplay";
 import {
   Carousel,
   CarouselContent,
@@ -12,7 +11,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ProjectImage } from "@/components/project-image";
-import { ExternalLink, Github, Lock, ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
+import { ExternalLink, Github, Lock, ChevronLeft, ChevronRight } from "lucide-react";
 import type { ProjectDetail } from "@/data/projects";
 import type { Translations } from "@/i18n/translations";
 
@@ -22,27 +21,20 @@ interface ProjectsCarouselProps {
   locale: "es" | "en";
 }
 
-const AUTOPLAY_DELAY = 4500; // 4.5 segundos por slide
+const DURATION_MS = 4500; // 4.5 segundos exactos por slide
 
 export function ProjectsCarousel({ projects, t, locale }: ProjectsCarouselProps) {
   const [api, setApi] = useState<CarouselApi>();
   const [current, setCurrent] = useState(0);
   const [count, setCount] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
   const [progress, setProgress] = useState(0);
-  const progressStartTime = useRef<number>(Date.now());
-  const animationFrameId = useRef<number | null>(null);
 
-  // Plugin Autoplay de Embla
-  const autoplayPlugin = useRef(
-    Autoplay({
-      delay: AUTOPLAY_DELAY,
-      stopOnInteraction: false,
-      stopOnMouseEnter: true,
-    })
-  );
+  const isHoveredRef = useRef(false);
+  const elapsedRef = useRef(0);
+  const lastTimeRef = useRef<number | null>(null);
+  const animFrameRef = useRef<number | null>(null);
 
-  // Actualizar índice activo y cantidad de páginas de scroll
+  // Inicializar Embla y escuchar cambios de slide
   useEffect(() => {
     if (!api) return;
 
@@ -51,8 +43,9 @@ export function ProjectsCarousel({ projects, t, locale }: ProjectsCarouselProps)
 
     const onSelect = () => {
       setCurrent(api.selectedScrollSnap());
-      progressStartTime.current = Date.now();
+      elapsedRef.current = 0;
       setProgress(0);
+      lastTimeRef.current = performance.now();
     };
 
     api.on("select", onSelect);
@@ -64,66 +57,64 @@ export function ProjectsCarousel({ projects, t, locale }: ProjectsCarouselProps)
     };
   }, [api]);
 
-  // Barra de progreso animada fluida
-  const updateProgress = useCallback(() => {
-    if (!isPaused) {
-      const elapsed = Date.now() - progressStartTime.current;
-      const pct = Math.min((elapsed / AUTOPLAY_DELAY) * 100, 100);
-      setProgress(pct);
-    }
-    animationFrameId.current = requestAnimationFrame(updateProgress);
-  }, [isPaused]);
-
+  // Bucle de temporización con sincronización 100% precisa
   useEffect(() => {
-    animationFrameId.current = requestAnimationFrame(updateProgress);
-    return () => {
-      if (animationFrameId.current) {
-        cancelAnimationFrame(animationFrameId.current);
+    const loop = (now: number) => {
+      if (lastTimeRef.current === null) {
+        lastTimeRef.current = now;
       }
+      const delta = now - lastTimeRef.current;
+      lastTimeRef.current = now;
+
+      if (!isHoveredRef.current && api) {
+        elapsedRef.current += delta;
+        if (elapsedRef.current >= DURATION_MS) {
+          elapsedRef.current = 0;
+          setProgress(0);
+          api.scrollNext();
+        } else {
+          setProgress((elapsedRef.current / DURATION_MS) * 100);
+        }
+      }
+
+      animFrameRef.current = requestAnimationFrame(loop);
     };
-  }, [updateProgress]);
 
-  // Manejar pausa al hacer hover o clic en botón
-  const handleMouseEnter = () => {
-    setIsPaused(true);
-  };
+    animFrameRef.current = requestAnimationFrame(loop);
+    return () => {
+      if (animFrameRef.current) cancelAnimationFrame(animFrameRef.current);
+    };
+  }, [api]);
 
-  const handleMouseLeave = () => {
-    setIsPaused(false);
-    progressStartTime.current = Date.now() - (progress / 100) * AUTOPLAY_DELAY;
-  };
+  const handleMouseEnter = useCallback(() => {
+    isHoveredRef.current = true;
+  }, []);
 
-  const togglePlayPause = () => {
-    const autoplay = autoplayPlugin.current;
-    if (!autoplay) return;
+  const handleMouseLeave = useCallback(() => {
+    isHoveredRef.current = false;
+    lastTimeRef.current = performance.now();
+  }, []);
 
-    if (isPaused) {
-      autoplay.play();
-      setIsPaused(false);
-      progressStartTime.current = Date.now() - (progress / 100) * AUTOPLAY_DELAY;
-    } else {
-      autoplay.stop();
-      setIsPaused(true);
-    }
-  };
-
-  const scrollTo = (index: number) => {
+  const scrollTo = useCallback((index: number) => {
     api?.scrollTo(index);
-    progressStartTime.current = Date.now();
+    elapsedRef.current = 0;
     setProgress(0);
-  };
+    lastTimeRef.current = performance.now();
+  }, [api]);
 
-  const scrollPrev = () => {
+  const scrollPrev = useCallback(() => {
     api?.scrollPrev();
-    progressStartTime.current = Date.now();
+    elapsedRef.current = 0;
     setProgress(0);
-  };
+    lastTimeRef.current = performance.now();
+  }, [api]);
 
-  const scrollNext = () => {
+  const scrollNext = useCallback(() => {
     api?.scrollNext();
-    progressStartTime.current = Date.now();
+    elapsedRef.current = 0;
     setProgress(0);
-  };
+    lastTimeRef.current = performance.now();
+  }, [api]);
 
   return (
     <div
@@ -134,7 +125,6 @@ export function ProjectsCarousel({ projects, t, locale }: ProjectsCarouselProps)
       {/* Carrusel */}
       <Carousel
         setApi={setApi}
-        plugins={[autoplayPlugin.current]}
         opts={{
           align: "start",
           loop: true,
@@ -154,13 +144,6 @@ export function ProjectsCarousel({ projects, t, locale }: ProjectsCarouselProps)
                     alt={project.title}
                     className="object-cover group-hover:scale-105 transition-transform duration-500"
                   />
-                  {project.id === 6 && (
-                    <div className="absolute top-2.5 right-2.5">
-                      <Badge className="bg-sky-500/90 hover:bg-sky-500 text-white text-[10px] uppercase font-bold tracking-wider shadow">
-                        Chrome MV3
-                      </Badge>
-                    </div>
-                  )}
                 </div>
 
                 <CardHeader className="pb-3">
@@ -225,20 +208,17 @@ export function ProjectsCarousel({ projects, t, locale }: ProjectsCarouselProps)
         </CarouselContent>
       </Carousel>
 
-      {/* Barra de progreso + controles interactivos del carrusel */}
+      {/* Barra de progreso limpia + controles */}
       <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-3 bg-muted/30 p-3 rounded-xl border border-border/50">
-        {/* Barra de progreso y estado */}
+        {/* Barra de progreso continua y contador */}
         <div className="w-full sm:w-1/3 flex items-center gap-3">
           <div className="flex-1 h-1.5 bg-muted rounded-full overflow-hidden relative">
             <div
-              className={`h-full bg-primary rounded-full transition-all duration-75 ease-linear ${
-                isPaused ? "opacity-60" : "opacity-100"
-              }`}
-              style={{ width: `${progress}%` }}
+              className="h-full bg-primary rounded-full"
+              style={{ width: `${Math.min(progress, 100)}%` }}
             />
           </div>
-          <span className="text-xs font-mono text-muted-foreground shrink-0 flex items-center gap-1">
-            {isPaused && <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse" />}
+          <span className="text-xs font-mono text-muted-foreground shrink-0">
             {current + 1} / {count || projects.length}
           </span>
         </div>
@@ -260,18 +240,8 @@ export function ProjectsCarousel({ projects, t, locale }: ProjectsCarouselProps)
           ))}
         </div>
 
-        {/* Flechas grandes de navegación y botón de Play/Pause */}
+        {/* Flechas grandes de navegación */}
         <div className="flex items-center gap-2">
-          <Button
-            type="button"
-            variant="ghost"
-            size="icon"
-            onClick={togglePlayPause}
-            className="h-8 w-8 text-muted-foreground hover:text-foreground"
-            title={isPaused ? (locale === "en" ? "Play autoplay" : "Reanudar autoplay") : (locale === "en" ? "Pause autoplay" : "Pausar autoplay")}
-          >
-            {isPaused ? <Play className="w-3.5 h-3.5" /> : <Pause className="w-3.5 h-3.5" />}
-          </Button>
           <Button
             type="button"
             variant="outline"

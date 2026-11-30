@@ -21,7 +21,10 @@ import {
   ArrowRight,
   Sparkles,
   Quote,
-  CheckCircle2
+  CheckCircle2,
+  Cpu,
+  Layers,
+  HardDrive
 } from "lucide-react";
 import { getFeaturedProjects, getOtherProjects } from "@/data/projects";
 import { ProjectImage } from "@/components/project-image";
@@ -35,10 +38,10 @@ const skillIcons: Record<string, React.ReactNode> = {
   "Scikit-learn": <Brain className="w-4 h-4" />,
   MySQL: <Database className="w-4 h-4" />,
   "Active Directory": <Server className="w-4 h-4" />,
-  Docker: <Server className="w-4 h-4" />,
+  Docker: <Layers className="w-4 h-4" />,
   Linux: <Terminal className="w-4 h-4" />,
-  "Windows Server": <Server className="w-4 h-4" />,
-  VMware: <Server className="w-4 h-4" />,
+  "Windows Server": <HardDrive className="w-4 h-4" />,
+  VMware: <Cpu className="w-4 h-4" />,
   Metasploit: <Shield className="w-4 h-4" />,
   Criptografía: <Lock className="w-4 h-4" />,
   Cryptography: <Lock className="w-4 h-4" />,
