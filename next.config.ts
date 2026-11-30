@@ -45,10 +45,6 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
-  typescript: {
-    // Omitir errores de TypeScript durante el build de Vercel (restaurado de versión anterior)
-    ignoreBuildErrors: true,
-  },
   reactStrictMode: true,
   async headers() {
     return [
@@ -57,18 +53,6 @@ const nextConfig: NextConfig = {
         headers: securityHeaders,
       },
     ];
-  },
-  webpack: (config, { dev }) => {
-    if (dev) {
-      config.watchOptions = {
-        ignored: ['**/*'],
-      };
-    }
-    return config;
-  },
-  eslint: {
-    // Omitir errores de ESLint durante el build de Vercel (restaurado de versión anterior)
-    ignoreDuringBuilds: true,
   },
 };
 
