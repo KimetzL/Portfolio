@@ -76,27 +76,30 @@ function JobEngineShowcaseSection() {
   const [portalFilter, setPortalFilter] = useState("all");
   const [comunaFilter, setComunaFilter] = useState("all");
   const [modalidadFilter, setModalidadFilter] = useState("all");
+  const [lightboxOpen, setLightboxOpen] = useState(false);
+  const [lightboxIndex, setLightboxIndex] = useState(0);
+  const pizarraScrollRef = useRef<HTMLDivElement>(null);
 
   const sampleOffersEs = [
-    { id: "EP-98231", titulo: "Analista Programador / Desarrollador Backend", portal: "Empleos Públicos", empresa: "Hospital Regional de Talca", comuna: "Talca", comunaKey: "talca", modalidad: "Presencial", modalidadKey: "presencial", jornada: "Jornada Completa", sueldo: "$1.450.000 Líquido", fecha: "2026-07-27" },
-    { id: "BNE-44120", titulo: "Ingeniero Agroindustrial / Jefe de Planta", portal: "BNE", empresa: "Agroindustrial El Aconcagua S.A.", comuna: "Curicó", comunaKey: "curico", modalidad: "Presencial", modalidadKey: "presencial", jornada: "Jornada Completa", sueldo: "$1.800.000", fecha: "2026-07-26" },
-    { id: "GOB-1092", titulo: "Fullstack Developer Python & React", portal: "Get on Board", empresa: "TechTalent Chile", comuna: "Remoto", comunaKey: "remoto", modalidad: "Remoto", modalidadKey: "remoto", jornada: "Jornada Completa", sueldo: "$2.200.000 - $2.600.000", fecha: "2026-07-28" },
-    { id: "LAB-77612", titulo: "Enfermero/a Clínico Turno 4T", portal: "Laborum", empresa: "Clínica San Francisco", comuna: "Linares", comunaKey: "linares", modalidad: "Presencial", modalidadKey: "presencial", jornada: "Por Turnos", sueldo: "$1.100.000", fecha: "2026-07-25" },
-    { id: "TRAB-5531", titulo: "Contador Auditor Senior", portal: "Trabajando.cl", empresa: "Agrícola Maule Sur Ltda.", comuna: "San Javier", comunaKey: "sanjavier", modalidad: "Híbrido", modalidadKey: "hibrido", jornada: "Jornada Completa", sueldo: "$1.300.000", fecha: "2026-07-26" },
-    { id: "CT-88912", titulo: "Técnico Mecánico de Mantenimiento", portal: "ChileTrabajos", empresa: "CMPC Celulosa", comuna: "Constitución", comunaKey: "constitucion", modalidad: "Presencial", modalidadKey: "presencial", jornada: "Jornada Completa", sueldo: "$850.000 Líquido", fecha: "2026-07-27" },
-    { id: "TEE-3011", titulo: "Administrativo de Finanzas y Presupuesto", portal: "Trabaja en el Estado", empresa: "Servicio de Salud Maule", comuna: "Talca", comunaKey: "talca", modalidad: "Presencial", modalidadKey: "presencial", jornada: "Jornada Completa", sueldo: "$950.000", fecha: "2026-07-24" },
-    { id: "BNE-88219", titulo: "Prevencionista de Riesgos (Sernageomin B)", portal: "BNE", empresa: "Constructora del Centro", comuna: "Cauquenes", comunaKey: "cauquenes", modalidad: "Presencial", modalidadKey: "presencial", jornada: "Jornada Completa", sueldo: "$1.250.000", fecha: "2026-07-27" },
+    { id: "EP-98231", titulo: "Técnico en Enfermería / Turno Diurno", portal: "Empleos Públicos", empresa: "Hospital Regional de Talca", comuna: "Talca", comunaKey: "talca", modalidad: "Presencial", modalidadKey: "presencial", jornada: "Jornada Completa", sueldo: "$780.000 Líquido", carrera: "Técnico en Enfermería", fecha: "2026-07-27" },
+    { id: "BNE-44120", titulo: "Asistente de Campo Agrícola", portal: "BNE", empresa: "Agroindustrial El Aconcagua S.A.", comuna: "Curicó", comunaKey: "curico", modalidad: "Presencial", modalidadKey: "presencial", jornada: "Jornada Completa", sueldo: "$750.000", carrera: "Técnico Agrícola", fecha: "2026-07-26" },
+    { id: "GOB-1092", titulo: "Asistente Administrativo & Soporte Digital", portal: "Get on Board", empresa: "Servicios Corporativos Maule", comuna: "Remoto", comunaKey: "remoto", modalidad: "Remoto", modalidadKey: "remoto", jornada: "Jornada Completa", sueldo: "$850.000", carrera: "Administración de Empresas", fecha: "2026-07-28" },
+    { id: "LAB-77612", titulo: "Operario de Bodega y Control de Inventario", portal: "Laborum", empresa: "ECRGROUP", comuna: "Linares", comunaKey: "linares", modalidad: "Presencial", modalidadKey: "presencial", jornada: "Por Turnos", sueldo: "$650.000 Líquido", carrera: "Técnico en Logística", fecha: "2026-07-25" },
+    { id: "TRAB-5531", titulo: "Asistente Contable y Remuneraciones", portal: "Trabajando.cl", empresa: "Agrícola Maule Sur Ltda.", comuna: "San Javier", comunaKey: "sanjavier", modalidad: "Híbrido", modalidadKey: "hibrido", jornada: "Jornada Completa", sueldo: "$820.000", carrera: "Contabilidad General", fecha: "2026-07-26" },
+    { id: "CT-88912", titulo: "Técnico Mecánico Automotriz / Mantención", portal: "ChileTrabajos", empresa: "CMPC Celulosa", comuna: "Constitución", comunaKey: "constitucion", modalidad: "Presencial", modalidadKey: "presencial", jornada: "Jornada Completa", sueldo: "$850.000 Líquido", carrera: "Mecánica Automotriz", fecha: "2026-07-27" },
+    { id: "TEE-3011", titulo: "Administrativo de Finanzas y Presupuesto", portal: "Trabaja en el Estado", empresa: "Servicio de Salud Maule", comuna: "Talca", comunaKey: "talca", modalidad: "Presencial", modalidadKey: "presencial", jornada: "Jornada Completa", sueldo: "$950.000", carrera: "Administración de Empresas", fecha: "2026-07-24" },
+    { id: "BNE-88219", titulo: "Dibujante Técnico AutoCAD / Obras Civiles", portal: "BNE", empresa: "Constructora del Centro", comuna: "Cauquenes", comunaKey: "cauquenes", modalidad: "Presencial", modalidadKey: "presencial", jornada: "Jornada Completa", sueldo: "$920.000", carrera: "Técnico en Obras Civiles", fecha: "2026-07-27" },
   ];
 
   const sampleOffersEn = [
-    { id: "EP-98231", titulo: "Analyst Programmer / Backend Developer", portal: "Empleos Públicos", empresa: "Hospital Regional de Talca", comuna: "Talca", comunaKey: "talca", modalidad: "On-site", modalidadKey: "presencial", jornada: "Full-Time", sueldo: "$1,450,000 Net CLP", fecha: "2026-07-27" },
-    { id: "BNE-44120", titulo: "Agro-industrial Engineer / Plant Manager", portal: "BNE", empresa: "Agroindustrial El Aconcagua S.A.", comuna: "Curicó", comunaKey: "curico", modalidad: "On-site", modalidadKey: "presencial", jornada: "Full-Time", sueldo: "$1,800,000 CLP", fecha: "2026-07-26" },
-    { id: "GOB-1092", titulo: "Fullstack Developer Python & React", portal: "Get on Board", empresa: "TechTalent Chile", comuna: "Remote", comunaKey: "remoto", modalidad: "Remote", modalidadKey: "remoto", jornada: "Full-Time", sueldo: "$2,200,000 - $2,600,000 CLP", fecha: "2026-07-28" },
-    { id: "LAB-77612", titulo: "Clinical Nurse (Rotational 4T Shift)", portal: "Laborum", empresa: "Clínica San Francisco", comuna: "Linares", comunaKey: "linares", modalidad: "On-site", modalidadKey: "presencial", jornada: "Shift-Based", sueldo: "$1,100,000 CLP", fecha: "2026-07-25" },
-    { id: "TRAB-5531", titulo: "Senior Auditor Accountant", portal: "Trabajando.cl", empresa: "Agrícola Maule Sur Ltda.", comuna: "San Javier", comunaKey: "sanjavier", modalidad: "Hybrid", modalidadKey: "hibrido", jornada: "Full-Time", sueldo: "$1,300,000 CLP", fecha: "2026-07-26" },
-    { id: "CT-88912", titulo: "Maintenance Mechanical Technician", portal: "ChileTrabajos", empresa: "CMPC Celulosa", comuna: "Constitución", comunaKey: "constitucion", modalidad: "On-site", modalidadKey: "presencial", jornada: "Full-Time", sueldo: "$850,000 Net CLP", fecha: "2026-07-27" },
-    { id: "TEE-3011", titulo: "Finance & Budget Administrative Officer", portal: "Trabaja en el Estado", empresa: "Servicio de Salud Maule", comuna: "Talca", comunaKey: "talca", modalidad: "On-site", modalidadKey: "presencial", jornada: "Full-Time", sueldo: "$950,000 CLP", fecha: "2026-07-24" },
-    { id: "BNE-88219", titulo: "Occupational Safety Specialist (Sernageomin B)", portal: "BNE", empresa: "Constructora del Centro", comuna: "Cauquenes", comunaKey: "cauquenes", modalidad: "On-site", modalidadKey: "presencial", jornada: "Full-Time", sueldo: "$1,250,000 CLP", fecha: "2026-07-27" },
+    { id: "EP-98231", titulo: "Nursing Technician / Day Shift", portal: "Empleos Públicos", empresa: "Hospital Regional de Talca", comuna: "Talca", comunaKey: "talca", modalidad: "On-site", modalidadKey: "presencial", jornada: "Full-Time", sueldo: "$780,000 Net CLP", carrera: "Nursing Technician", fecha: "2026-07-27" },
+    { id: "BNE-44120", titulo: "Agricultural Field Assistant", portal: "BNE", empresa: "Agroindustrial El Aconcagua S.A.", comuna: "Curicó", comunaKey: "curico", modalidad: "On-site", modalidadKey: "presencial", jornada: "Full-Time", sueldo: "$750,000 CLP", carrera: "Agricultural Technician", fecha: "2026-07-26" },
+    { id: "GOB-1092", titulo: "Administrative & Digital Support Assistant", portal: "Get on Board", empresa: "Servicios Corporativos Maule", comuna: "Remote", comunaKey: "remoto", modalidad: "Remote", modalidadKey: "remoto", jornada: "Full-Time", sueldo: "$850,000 CLP", carrera: "Business Administration", fecha: "2026-07-28" },
+    { id: "LAB-77612", titulo: "Warehouse & Inventory Control Operator", portal: "Laborum", empresa: "ECRGROUP", comuna: "Linares", comunaKey: "linares", modalidad: "On-site", modalidadKey: "presencial", jornada: "Shift-Based", sueldo: "$650,000 Net CLP", carrera: "Logistics Technician", fecha: "2026-07-25" },
+    { id: "TRAB-5531", titulo: "Accounting & Payroll Assistant", portal: "Trabajando.cl", empresa: "Agrícola Maule Sur Ltda.", comuna: "San Javier", comunaKey: "sanjavier", modalidad: "Hybrid", modalidadKey: "hibrido", jornada: "Full-Time", sueldo: "$820,000 CLP", carrera: "General Accounting", fecha: "2026-07-26" },
+    { id: "CT-88912", titulo: "Automotive & Maintenance Mechanical Tech", portal: "ChileTrabajos", empresa: "CMPC Celulosa", comuna: "Constitución", comunaKey: "constitucion", modalidad: "On-site", modalidadKey: "presencial", jornada: "Full-Time", sueldo: "$850,000 Net CLP", carrera: "Automotive Mechanics", fecha: "2026-07-27" },
+    { id: "TEE-3011", titulo: "Finance & Budget Administrative Officer", portal: "Trabaja en el Estado", empresa: "Servicio de Salud Maule", comuna: "Talca", comunaKey: "talca", modalidad: "On-site", modalidadKey: "presencial", jornada: "Full-Time", sueldo: "$950,000 CLP", carrera: "Business Administration", fecha: "2026-07-24" },
+    { id: "BNE-88219", titulo: "AutoCAD Technical Drafter / Civil Works", portal: "BNE", empresa: "Constructora del Centro", comuna: "Cauquenes", comunaKey: "cauquenes", modalidad: "On-site", modalidadKey: "presencial", jornada: "Full-Time", sueldo: "$920,000 CLP", carrera: "Civil Works Technician", fecha: "2026-07-27" },
   ];
 
   const sampleOffers = locale === "en" ? sampleOffersEn : sampleOffersEs;
@@ -106,7 +109,8 @@ function JobEngineShowcaseSection() {
       o.titulo.toLowerCase().includes(searchQuery.toLowerCase()) || 
       o.empresa.toLowerCase().includes(searchQuery.toLowerCase()) || 
       o.comuna.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      o.portal.toLowerCase().includes(searchQuery.toLowerCase());
+      o.portal.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      o.carrera.toLowerCase().includes(searchQuery.toLowerCase());
     const matchesPortal = portalFilter === "all" || o.portal === portalFilter;
     const matchesComuna = comunaFilter === "all" || o.comunaKey === comunaFilter || o.comuna === comunaFilter;
     const matchesModalidad = modalidadFilter === "all" || o.modalidadKey === modalidadFilter || o.modalidad === modalidadFilter;
@@ -145,7 +149,7 @@ function JobEngineShowcaseSection() {
       title: "04. Deduplicación Difusa & Salida Consolidada (clean_existing_csvs.py)",
       desc: "Proceso que consolida todos los CSVs individuales, normaliza los nombres de empresas (removiendo sufijos legales como Ltda/S.A.), agrupa por la tupla (título, empresa, comuna) y conserva la versión del portal de mayor prioridad.",
       highlights: [
-        "Procesamiento y deduplicación de +3.300 ofertas en ~4 segundos en memoria",
+        "Procesamiento y deduplicación de +4.600 ofertas en ~4 segundos en memoria",
         "Generación de reportes de auditoría de duplicados y excluidos",
         "Consolidación en ofertas_unificadas.csv con esquema canónico de 17 columnas"
       ]
@@ -184,7 +188,7 @@ function JobEngineShowcaseSection() {
       title: "04. In-Memory Fuzzy Deduplication & Unified Output (clean_existing_csvs.py)",
       desc: "Post-processing pipeline that consolidates individual CSVs, normalizes corporate names (stripping legal suffixes like Ltd./S.A.), clusters on (title, company, commune), and retains the highest-priority source record.",
       highlights: [
-        "In-memory processing and deduplication of 3,300+ listings in ~4s",
+        "In-memory processing and deduplication of 4,600+ listings in ~4s",
         "Automated generation of audit logs for duplicates and exclusions",
         "Consolidated into ofertas_unificadas.csv with a 17-column canonical schema"
       ]
@@ -192,6 +196,67 @@ function JobEngineShowcaseSection() {
   };
 
   const pipelineSteps = locale === "en" ? pipelineStepsEn : pipelineStepsEs;
+
+  const pizarraScreenshots = [
+    {
+      src: "/images/pizarra-laboral/01-panel-general.jpeg",
+      captionEs: "Panel general — 4.662 ofertas activas con clasificación editorial",
+      captionEn: "General panel — 4,662 active job postings with editorial classification",
+      labelEs: "Vista General",
+      labelEn: "General View",
+    },
+    {
+      src: "/images/pizarra-laboral/02-filtro-carrera.jpeg",
+      captionEs: "Filtro por carrera 'Técnico Agrícola' — 68 vacantes vigentes",
+      captionEn: "Filter by programme 'Técnico Agrícola' — 68 active vacancies",
+      labelEs: "Filtrado por Carrera",
+      labelEn: "Programme Filter",
+    },
+    {
+      src: "/images/pizarra-laboral/03-modal-editorial.jpeg",
+      captionEs: "Modal de Estado Editorial — control de visibilidad y motivo de cambio",
+      captionEn: "Editorial Status modal — visibility control with mandatory change reason",
+      labelEs: "Estado Editorial",
+      labelEn: "Editorial Status",
+    },
+  ];
+
+  const handlePrevShot = useCallback(() => {
+    setLightboxIndex((i) => (i - 1 + pizarraScreenshots.length) % pizarraScreenshots.length);
+  }, [pizarraScreenshots.length]);
+
+  const handleNextShot = useCallback(() => {
+    setLightboxIndex((i) => (i + 1) % pizarraScreenshots.length);
+  }, [pizarraScreenshots.length]);
+
+  useEffect(() => {
+    if (pizarraScrollRef.current) {
+      pizarraScrollRef.current.scrollTop = 0;
+    }
+  }, [lightboxIndex, lightboxOpen]);
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setLightboxOpen(false);
+      } else if (lightboxOpen && e.key === "ArrowLeft") {
+        handlePrevShot();
+      } else if (lightboxOpen && e.key === "ArrowRight") {
+        handleNextShot();
+      }
+    };
+
+    if (lightboxOpen) {
+      window.addEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = "";
+    };
+  }, [lightboxOpen, handlePrevShot, handleNextShot]);
 
   const portalMatrixEs = [
     // 7 Portales Activos
@@ -243,7 +308,7 @@ function JobEngineShowcaseSection() {
                 <Database className="w-5 h-5" />
               </div>
               <div>
-                <div className="text-xl font-bold text-primary">+3.300</div>
+                <div className="text-xl font-bold text-primary">+4.600</div>
                 <div className="text-xs text-muted-foreground font-medium">{locale === "en" ? "Consolidated Postings" : "Vacantes Consolidadas"}</div>
                 <div className="text-[10px] text-muted-foreground/70">{locale === "en" ? "Active Maule dataset" : "Dataset activo Maule"}</div>
               </div>
@@ -337,6 +402,203 @@ function JobEngineShowcaseSection() {
           </CardContent>
         </Card>
       </div>
+
+      {/* ── Real-World Integration: Pizarra Laboral ── */}
+      <div>
+        <div className="mb-6">
+          <h2 className="text-3xl font-bold">
+            {locale === "en" ? "Live Production System" : "Sistema en Producción Real"}
+          </h2>
+          <p className="text-muted-foreground text-sm mt-2 max-w-3xl">
+            {locale === "en"
+              ? "The consolidated dataset feeds the Pizarra Laboral — the job board panel in CFT San Agustín's institutional intranet. The key challenge identified: assigning each vacancy to the right programme is currently a manual, error-prone process. The proposed next layer would use NLP or RAG to auto-classify postings by career relevance, reducing mismatches and editorial overhead."
+              : "El dataset consolidado alimenta la Pizarra Laboral, el panel de vacantes de la intranet institucional del CFT San Agustín. El problema identificado: asignar cada oferta a la carrera correcta es un proceso manual y propenso a errores. La capa propuesta aplicaría NLP o RAG para clasificar automáticamente las vacantes por pertinencia a cada programa, reduciendo asignaciones incorrectas y carga editorial."}
+          </p>
+          <Badge variant="outline" className="mt-3 text-xs">
+            🏛️ CFT San Agustín · {locale === "en" ? "Institutional Intranet (VcM Module)" : "Intranet Institucional (Módulo VcM)"}
+          </Badge>
+          <Badge variant="outline" className="mt-2 ml-2 text-xs border-purple-500/40 text-purple-700 dark:text-purple-400">
+            🤖 {locale === "en" ? "Proposed: NLP / RAG Auto-Classification Layer" : "Propuesto: Capa de Clasificación Automática NLP / RAG"}
+          </Badge>
+        </div>
+
+        {/* Grid de 3 thumbnails */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          {pizarraScreenshots.map((shot, idx) => (
+            <button
+              key={idx}
+              onClick={() => { setLightboxIndex(idx); setLightboxOpen(true); }}
+              className="group relative rounded-xl overflow-hidden border hover:border-primary/60 transition-all bg-card focus:outline-none focus:ring-2 focus:ring-primary text-left"
+              aria-label={locale === "en" ? shot.labelEn : shot.labelEs}
+            >
+              <div className="relative w-full h-48 overflow-hidden bg-muted">
+                <Image
+                  src={shot.src}
+                  alt={locale === "en" ? shot.captionEn : shot.captionEs}
+                  fill
+                  className="object-cover object-top group-hover:scale-105 transition-transform duration-300"
+                  sizes="(max-width: 640px) 100vw, 33vw"
+                />
+                <div className="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-colors flex items-center justify-center">
+                  <Maximize2 className="w-7 h-7 text-white opacity-0 group-hover:opacity-100 transition-opacity" />
+                </div>
+              </div>
+              <div className="p-3">
+                <p className="text-xs font-semibold text-foreground">
+                  {locale === "en" ? shot.labelEn : shot.labelEs}
+                </p>
+                <p className="text-[11px] text-muted-foreground mt-0.5 line-clamp-2">
+                  {locale === "en" ? shot.captionEn : shot.captionEs}
+                </p>
+              </div>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* ── Lightbox (estilo unificado con Kimün) ── */}
+      <AnimatePresence>
+        {lightboxOpen && (
+          <div
+            className="fixed inset-0 z-50 bg-background/95 backdrop-blur-md flex flex-col items-center justify-between p-3 sm:p-6 animate-in fade-in duration-200"
+            onClick={() => setLightboxOpen(false)}
+          >
+            {/* Modal Header */}
+            <div
+              className="w-full max-w-[95vw] sm:max-w-[calc(100vw-9rem)] 2xl:max-w-[1600px] flex items-center justify-between gap-3 mb-2 px-2 shrink-0 z-30"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="flex items-center gap-2 min-w-0">
+                <Badge variant="secondary" className="text-xs py-0.5 px-2 bg-primary/10 text-primary shrink-0">
+                  0{lightboxIndex + 1} / 0{pizarraScreenshots.length}
+                </Badge>
+                <span className="font-bold text-sm text-foreground truncate">
+                  {locale === "en"
+                    ? pizarraScreenshots[lightboxIndex].labelEn
+                    : pizarraScreenshots[lightboxIndex].labelEs}
+                </span>
+                <span className="text-xs text-muted-foreground hidden md:inline truncate">
+                  ({locale === "en"
+                    ? pizarraScreenshots[lightboxIndex].captionEn
+                    : pizarraScreenshots[lightboxIndex].captionEs})
+                </span>
+              </div>
+              <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                <Button
+                  size="icon"
+                  variant="outline"
+                  onClick={handlePrevShot}
+                  className="h-8 w-8 text-xs"
+                  title={locale === "en" ? "Previous (←)" : "Anterior (←)"}
+                >
+                  <ChevronLeft className="w-4 h-4" />
+                </Button>
+                <Button
+                  size="icon"
+                  variant="outline"
+                  onClick={handleNextShot}
+                  className="h-8 w-8 text-xs"
+                  title={locale === "en" ? "Next (→)" : "Siguiente (→)"}
+                >
+                  <ChevronRight className="w-4 h-4" />
+                </Button>
+                <Button
+                  size="sm"
+                  variant="outline"
+                  asChild
+                  className="text-xs hidden md:inline-flex"
+                >
+                  <a href={pizarraScreenshots[lightboxIndex].src} target="_blank" rel="noopener noreferrer">
+                    <ExternalLink className="w-3.5 h-3.5 mr-1.5" />
+                    Original HD
+                  </a>
+                </Button>
+                <Button
+                  size="sm"
+                  variant="ghost"
+                  onClick={() => setLightboxOpen(false)}
+                  className="h-8 w-8 p-0 hover:bg-muted text-foreground"
+                  aria-label={locale === "en" ? "Close" : "Cerrar"}
+                >
+                  <X className="w-4 h-4" />
+                </Button>
+              </div>
+            </div>
+
+            {/* Scrollable Zoom Image Container */}
+            <div
+              className="relative w-full max-w-[95vw] sm:max-w-[calc(100vw-9rem)] 2xl:max-w-[1600px] flex-1 min-h-0 rounded-xl border border-border/40 shadow-2xl bg-card/70 flex flex-col overflow-hidden"
+              onClick={(e) => e.stopPropagation()}
+            >
+              {/* Floating Prev Button (Left) */}
+              <Button
+                variant="secondary"
+                size="icon"
+                onClick={handlePrevShot}
+                className="fixed left-4 md:left-8 top-1/2 -translate-y-1/2 z-40 h-12 w-12 rounded-full bg-background/85 hover:bg-background text-foreground shadow-2xl border border-border/70 hidden sm:flex items-center justify-center transition-all hover:scale-110 backdrop-blur-md"
+                title={locale === "en" ? "Previous (←)" : "Anterior (←)"}
+              >
+                <ChevronLeft className="w-6 h-6" />
+              </Button>
+
+              {/* Floating Next Button (Right) */}
+              <Button
+                variant="secondary"
+                size="icon"
+                onClick={handleNextShot}
+                className="fixed right-4 md:right-8 top-1/2 -translate-y-1/2 z-40 h-12 w-12 rounded-full bg-background/85 hover:bg-background text-foreground shadow-2xl border border-border/70 hidden sm:flex items-center justify-center transition-all hover:scale-110 backdrop-blur-md"
+                title={locale === "en" ? "Next (→)" : "Siguiente (→)"}
+              >
+                <ChevronRight className="w-6 h-6" />
+              </Button>
+
+              {/* Scrollable View for full resolution */}
+              <div
+                ref={pizarraScrollRef}
+                className="w-full h-full overflow-y-auto p-1.5 sm:p-2 scroll-smooth"
+              >
+                <Image
+                  key={lightboxIndex}
+                  src={pizarraScreenshots[lightboxIndex].src}
+                  alt={locale === "en"
+                    ? pizarraScreenshots[lightboxIndex].captionEn
+                    : pizarraScreenshots[lightboxIndex].captionEs}
+                  width={1920}
+                  height={3000}
+                  priority
+                  unoptimized
+                  className="w-full h-auto object-cover object-top rounded-lg shadow-sm"
+                />
+              </div>
+            </div>
+
+            {/* Bottom Controls: Shot Selectors & Shortcuts */}
+            <div
+              className="flex flex-col items-center gap-1 mt-2 shrink-0 z-30"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="flex flex-wrap items-center justify-center gap-1.5 bg-background/80 backdrop-blur-xs p-1.5 rounded-full border border-border/60 shadow-lg">
+                {pizarraScreenshots.map((shot, idx) => (
+                  <Button
+                    key={idx}
+                    size="sm"
+                    variant={lightboxIndex === idx ? "default" : "ghost"}
+                    onClick={() => setLightboxIndex(idx)}
+                    className="h-7 text-xs px-2.5 rounded-full"
+                  >
+                    0{idx + 1}. {locale === "en" ? shot.labelEn : shot.labelEs}
+                  </Button>
+                ))}
+              </div>
+              <span className="text-[11px] text-muted-foreground/80 font-mono hidden sm:inline">
+                {locale === "en"
+                  ? "Use ← / → keys to navigate · Esc to close"
+                  : "Usa las flechas ← / → para navegar · Esc para cerrar"}
+              </span>
+            </div>
+          </div>
+        )}
+      </AnimatePresence>
 
       {/* Interactive Live Dataset Explorer */}
       <div>
@@ -460,6 +722,9 @@ function JobEngineShowcaseSection() {
                     </Badge>
                     <Badge variant="outline" className="text-[11px] bg-purple-500/10 text-purple-700 dark:text-purple-400 border-purple-500/30">
                       💻 {offer.modalidad}
+                    </Badge>
+                    <Badge variant="outline" className="text-[11px] bg-amber-500/10 text-amber-800 dark:text-amber-300 border-amber-500/30">
+                      🎓 {offer.carrera}
                     </Badge>
                   </div>
                 </CardContent>
@@ -1341,7 +1606,7 @@ function KimunShowcaseSection() {
           >
             {/* Modal Header */}
             <div
-              className="w-full max-w-6xl flex items-center justify-between gap-3 mb-2 px-2 shrink-0 z-30"
+              className="w-full max-w-[95vw] sm:max-w-[calc(100vw-9rem)] 2xl:max-w-[1600px] flex items-center justify-between gap-3 mb-2 px-2 shrink-0 z-30"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="flex items-center gap-2 min-w-0">
@@ -1398,7 +1663,7 @@ function KimunShowcaseSection() {
 
             {/* Scrollable Zoom Image Container */}
             <div
-              className="relative w-full max-w-6xl flex-1 min-h-0 rounded-xl border border-border/40 shadow-2xl bg-card/70 flex flex-col overflow-hidden"
+              className="relative w-full max-w-[95vw] sm:max-w-[calc(100vw-9rem)] 2xl:max-w-[1600px] flex-1 min-h-0 rounded-xl border border-border/40 shadow-2xl bg-card/70 flex flex-col overflow-hidden"
               onClick={(e) => e.stopPropagation()}
             >
               {/* Floating Prev Button (Left) */}
@@ -1435,7 +1700,7 @@ function KimunShowcaseSection() {
                   width={1763}
                   height={1500}
                   priority
-                  sizes="(max-width: 1200px) 100vw, 1200px"
+                  unoptimized
                   className="w-full h-auto object-cover object-top rounded-lg shadow-sm"
                 />
               </div>

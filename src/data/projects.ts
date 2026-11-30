@@ -229,11 +229,11 @@ export const projectsEs: ProjectDetail[] = [
     description:
       "Plataforma automatizada de recolección de datos, enriquecimiento sintáctico mediante NLP/RegEx y deduplicación inteligente de vacantes laborales de la Región del Maule para el CFT San Agustín.",
     longDescription: `
-      Este proyecto consiste en el desarrollo de un ecosistema completo de ciencia de datos y minería automatizada orientado al monitoreo del mercado laboral en la Región del Maule, diseñado para la orientación profesional del CFT San Agustín.
+      Ecosistema automatizado de recolección y analítica de datos orientado al monitoreo del mercado laboral en la Región del Maule, desarrollado para el área de Vinculación con el Medio del CFT San Agustín.
 
-      La plataforma ejecuta pipelines de recolección diaria desde 7 fuentes públicas y privadas (APIs REST, motores HTTP y automatización Playwright). Posteriormente, aplica un motor sintáctico basado en Expresiones Regulares (NLP / Feature Extraction) para extraer de forma automática sueldos explícitos, clasificar la modalidad de trabajo (Remoto, Híbrido, Presencial) y categorizar la jornada laboral a partir de texto no estructurado.
+      La plataforma unifica vacantes diarias desde portales públicos y privados, estructura campos clave (sueldos, modalidad y jornada) y alimenta directamente la Pizarra Laboral de la intranet institucional.
 
-      Para garantizar la calidad de los datos, el sistema implementa un algoritmo de deduplicación difusa en memoria capaz de procesar y unificar más de 3.300 vacantes en ~4 segundos, filtrando estrictamente por las 30 comunas de la región y operando bajo un estricto marco de scraping ético y gobernanza transparente.
+      Durante la puesta en marcha se detectó que la asignación manual de cada oferta a su carrera correspondiente generaba errores y carga editorial, por lo que se diseñó como siguiente capa un clasificador automático basado en NLP/RAG apoyado en las mallas curriculares del CFT.
     `,
     image: "/images/scraping_hybrid.jpg",
     imageWide: "/images/scraping_hybrid.jpg",
@@ -249,22 +249,20 @@ export const projectsEs: ProjectDetail[] = [
     client: "CFT San Agustín",
     category: "Data Science & Analytics",
     features: [
-      "Pipeline ETL automatizado para 7 portales de empleo (públicos y privados)",
-      "Enriquecimiento sintáctico NLP con RegEx (sueldos, modalidades y jornadas)",
-      "Algoritmo de deduplicación difusa en memoria (+3.300 ofertas en ~4 segundos)",
-      "Filtrado geográfico inteligente para las 30 comunas de la Región del Maule",
-      "Scraping ético auditado con User-Agent institucional e inmunidad a fallos",
-      "Optimizaciones de rendimiento con algoritmo de parada temprana (Early Stopping)",
+      "Recolección diaria automatizada desde portales públicos y privados",
+      "Estructuración de sueldos, modalidades y jornadas desde texto libre",
+      "Deduplicación inteligente y normalización territorial regional",
+      "Integración directa con la Pizarra Laboral de la intranet institucional",
     ],
     challenges: [
-      "Extracción y estructuración de datos salariales y requisitos en texto plano",
-      "Deduplicación cruzada entre portales con variaciones en nombres de empresas",
-      "Reducción de tiempos de scraping mediante algoritmos de parada temprana",
+      "Normalizar formatos heterogéneos y texto no estructurado entre portales",
+      "Evitar vacantes duplicadas entre fuentes con distintos nombres de empresa",
+      "Reducir errores de asignación manual entre ofertas y carreras del CFT",
     ],
     outcomes: [
-      "Base de datos unificada activa de +3.300 vacantes regionales en tiempo real",
-      "Pipeline de datos 100% automatizado en producción con trazabilidad completa",
-      "Optimización del tiempo de ejecución incremental de 3 horas a solo 2-4 minutos",
+      "Banco activo de +4.600 vacantes regionales disponibles en la Pizarra Laboral",
+      "Flujo diario 100% automatizado bajo marco de scraping ético auditable",
+      "Propuesta técnica de capa NLP/RAG para autoclasificación por carrera",
     ],
   },
 ];
@@ -475,11 +473,11 @@ export const projectsEn: ProjectDetail[] = [
     description:
       "Automated data harvesting platform with NLP/RegEx syntactic enrichment and intelligent in-memory deduplication of regional job vacancies for CFT San Agustín.",
     longDescription: `
-      This project is a comprehensive data science and web mining ecosystem engineered to monitor the labor market in the Maule Region, developed for the vocational guidance division of CFT San Agustín.
+      Automated data harvesting and analytics ecosystem built to monitor the Maule Region labor market for the Community Engagement (VcM) division of CFT San Agustín.
 
-      The platform orchestrates daily automated extraction pipelines across 7 public and private job boards (REST APIs, HTTP engines, and headless Playwright automation). An NLP/RegEx syntactic feature extraction engine parses raw job text to extract explicit salaries, classify work arrangements (Remote, Hybrid, On-site), and categorize schedule types.
+      The platform unifies daily job postings from public and private portals, structures key attributes (salary, work arrangement, schedule), and feeds directly into the institutional intranet's Pizarra Laboral.
 
-      To ensure peak data quality, the system incorporates an in-memory fuzzy deduplication algorithm capable of processing and unifying 3,300+ postings in ~4 seconds, rigorously filtering for the 30 municipalities of the Maule Region under a strict ethical scraping policy and transparent governance.
+      During rollout, manual assignment of vacancies to academic programmes proved error-prone and time-consuming, leading to the proposal of an NLP/RAG auto-classification layer grounded in CFT San Agustín's curricula.
     `,
     image: "/images/scraping_hybrid.jpg",
     imageWide: "/images/scraping_hybrid.jpg",
@@ -495,22 +493,20 @@ export const projectsEn: ProjectDetail[] = [
     client: "CFT San Agustín",
     category: "Data Science & Analytics",
     features: [
-      "Automated ETL pipeline across 7 public and private job portals",
-      "Syntactic NLP enrichment via RegEx (salaries, work modes, shifts)",
-      "In-memory fuzzy deduplication algorithm (3,300+ postings in ~4 seconds)",
-      "Intelligent geographic filtering across the 30 Maule communes",
-      "Audited ethical scraping with institutional User-Agent and fault-tolerance",
-      "Performance optimizations via heuristic Early Stopping algorithms",
+      "Automated daily harvesting from public and private job portals",
+      "Structured extraction of salaries, work modes, and shifts from raw text",
+      "Intelligent cross-source deduplication and regional territorial filtering",
+      "Direct integration with the institutional intranet's Pizarra Laboral",
     ],
     challenges: [
-      "Extracting unstructured salary and requirement fields from plain text",
-      "Cross-portal deduplication with fuzzy matching on employer names",
-      "Drastic reduction of scraping runtimes via early stopping heuristics",
+      "Normalizing heterogeneous schemas and unstructured text across portals",
+      "Eliminating duplicate postings with varying employer naming conventions",
+      "Reducing manual mismatch errors when tagging offers to CFT programmes",
     ],
     outcomes: [
-      "Unified live repository of 3,300+ regional job opportunities",
-      "100% automated production data pipeline with full audit trail",
-      "Incremental execution runtime slashed from 3 hours to just 2-4 minutes",
+      "Active repository of 4,600+ regional vacancies feeding Pizarra Laboral",
+      "100% automated daily pipeline under an auditable ethical scraping policy",
+      "Technical proposal for an NLP/RAG programme auto-classification layer",
     ],
   },
 ];
