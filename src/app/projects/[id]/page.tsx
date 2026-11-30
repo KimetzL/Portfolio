@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useCallback, useRef } from "react";
+import { createPortal } from "react-dom";
 import { motion, AnimatePresence, useScroll, useSpring } from "framer-motion";
 import Image from "next/image";
 import { useParams, useRouter } from "next/navigation";
@@ -457,12 +458,13 @@ function JobEngineShowcaseSection() {
       </div>
 
       {/* ── Lightbox (estilo unificado con Kimün) ── */}
-      <AnimatePresence>
-        {lightboxOpen && (
-          <div
-            className="fixed inset-0 z-50 bg-background/95 backdrop-blur-md flex flex-col items-center justify-between p-3 sm:p-6 animate-in fade-in duration-200"
-            onClick={() => setLightboxOpen(false)}
-          >
+      {typeof document !== "undefined" && createPortal(
+        <AnimatePresence>
+          {lightboxOpen && (
+            <div
+              className="fixed inset-0 z-[100] h-dvh w-screen bg-background/95 backdrop-blur-md flex flex-col items-center justify-between p-3 sm:p-6 animate-in fade-in duration-200"
+              onClick={() => setLightboxOpen(false)}
+            >
             {/* Modal Header */}
             <div
               className="w-full max-w-[95vw] sm:max-w-[calc(100vw-9rem)] 2xl:max-w-[1600px] flex items-center justify-between gap-3 mb-2 px-2 shrink-0 z-30"
@@ -597,8 +599,10 @@ function JobEngineShowcaseSection() {
               </span>
             </div>
           </div>
-        )}
-      </AnimatePresence>
+          )}
+        </AnimatePresence>,
+        document.body
+      )}
 
       {/* Interactive Live Dataset Explorer */}
       <div>
@@ -1598,12 +1602,13 @@ function KimunShowcaseSection() {
       </div>
 
       {/* Lightbox / Fullscreen Modal for Wizard Screenshots */}
-      <AnimatePresence>
-        {isZoomOpen && (
-          <div
-            className="fixed inset-0 z-50 bg-background/95 backdrop-blur-md flex flex-col items-center justify-between p-3 sm:p-6 animate-in fade-in duration-200"
-            onClick={() => setIsZoomOpen(false)}
-          >
+      {typeof document !== "undefined" && createPortal(
+        <AnimatePresence>
+          {isZoomOpen && (
+            <div
+              className="fixed inset-0 z-[100] h-dvh w-screen bg-background/95 backdrop-blur-md flex flex-col items-center justify-between p-3 sm:p-6 animate-in fade-in duration-200"
+              onClick={() => setIsZoomOpen(false)}
+            >
             {/* Modal Header */}
             <div
               className="w-full max-w-[95vw] sm:max-w-[calc(100vw-9rem)] 2xl:max-w-[1600px] flex items-center justify-between gap-3 mb-2 px-2 shrink-0 z-30"
@@ -1731,8 +1736,10 @@ function KimunShowcaseSection() {
               </span>
             </div>
           </div>
-        )}
-      </AnimatePresence>
+          )}
+        </AnimatePresence>,
+        document.body
+      )}
 
       {/* Workflow Cycle (Flujo de Aprobación Institucional) */}
       <div>
