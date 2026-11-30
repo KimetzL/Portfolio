@@ -48,6 +48,33 @@ const translations = {
       confidential: "Confidencial",
     },
 
+    // Recommendations
+    recommendations: {
+      title: "Recomendaciones",
+      subtitle: "Aval profesional de instituciones y empresas con las que he trabajado.",
+      verifiable: "Carta oficial verificable bajo petición",
+      items: [
+        {
+          quote:
+            "Asumió el diseño y desarrollo de la Plataforma Kimün y de una herramienta de consolidación de ofertas laborales, hoy activos concretos de alto valor para la institución. Demostró dominio en programación, extracción y procesamiento de datos, trabajando bajo estándares de la industria y superando ampliamente las expectativas en alcance, calidad y entrega.",
+          author: "Andrea Castillo Alveal",
+          role: "Vicerrectora de Vinculación con el Medio e Innovación",
+          organization: "CFT San Agustín · Talca, Chile",
+          date: "Jul 2026",
+          tags: ["Kimün", "Scraping & ETL", "Global Training"],
+        },
+        {
+          quote:
+            "En sus labores como técnico del departamento de informática efectuó un trabajo impecable, con gran capacidad y responsabilidad. Su puntualidad y creatividad en la solución de problemas son dignas de ser resaltadas, demostrando ser un profesional muy bien calificado.",
+          author: "Eladio Marcos Portal",
+          role: "Dirección",
+          organization: "Virtuimagen S.L.L. · Galdakao, Bizkaia",
+          date: "Abr 2023",
+          tags: ["IT & Sistemas", "Soporte Técnico"],
+        },
+      ],
+    },
+
     // Contact
     contact: {
       title: "Contacto",
@@ -143,6 +170,33 @@ const translations = {
       learnMore: "Learn More",
       internalUse: "Internal Use",
       confidential: "Confidential",
+    },
+
+    // Recommendations
+    recommendations: {
+      title: "Recommendations",
+      subtitle: "Professional endorsements from institutions and companies I have worked with.",
+      verifiable: "Official letter verifiable upon request",
+      items: [
+        {
+          quote:
+            "He took on the design and development of the Kimün Platform and a job-offer consolidation tool, both now concrete, high-value assets for the institution. He demonstrated strong command of programming, data extraction and processing, working to industry standards and far exceeding expectations in scope, quality, and timely delivery.",
+          author: "Andrea Castillo Alveal",
+          role: "Vice-Rector of Community Engagement & Innovation",
+          organization: "CFT San Agustín · Talca, Chile",
+          date: "Jul 2026",
+          tags: ["Kimün", "Scraping & ETL", "Global Training"],
+        },
+        {
+          quote:
+            "In his duties as a technician in our IT department, he carried out impeccable work with great capability and responsibility. His punctuality and creativity in problem-solving stand out, proving to be a highly qualified professional.",
+          author: "Eladio Marcos Portal",
+          role: "Management",
+          organization: "Virtuimagen S.L.L. · Galdakao, Bizkaia",
+          date: "Apr 2023",
+          tags: ["IT & Systems", "Technical Support"],
+        },
+      ],
     },
 
     // Contact

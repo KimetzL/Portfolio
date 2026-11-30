@@ -19,7 +19,9 @@ import {
   Lock,
   Terminal,
   ArrowRight,
-  Sparkles
+  Sparkles,
+  Quote,
+  CheckCircle2
 } from "lucide-react";
 import { getFeaturedProjects, getOtherProjects } from "@/data/projects";
 import { ProjectImage } from "@/components/project-image";
@@ -342,8 +344,77 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Recommendations Section */}
+      <section id="recommendations" className="py-20 px-4 bg-muted/50">
+        <div className="container mx-auto max-w-6xl">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+          >
+            <h2 className="text-3xl md:text-4xl font-bold text-center mb-4">
+              {t.recommendations.title}
+            </h2>
+            <p className="text-lg text-muted-foreground text-center max-w-2xl mx-auto mb-12">
+              {t.recommendations.subtitle}
+            </p>
+
+            <div className="grid md:grid-cols-2 gap-8">
+              {t.recommendations.items.map((item, index) => (
+                <motion.div
+                  key={item.author}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: index * 0.1, duration: 0.8 }}
+                >
+                  <Card className="h-full flex flex-col justify-between p-6 md:p-8 border-border/60 bg-card/80 backdrop-blur hover:shadow-lg transition-shadow">
+                    <div>
+                      <div className="flex items-center justify-between gap-3 mb-4">
+                        <div className="p-2.5 rounded-lg bg-primary/10 text-primary">
+                          <Quote className="w-5 h-5" />
+                        </div>
+                        <span className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-1 rounded-full">
+                          <CheckCircle2 className="w-3.5 h-3.5" />
+                          {t.recommendations.verifiable}
+                        </span>
+                      </div>
+
+                      <blockquote className="text-muted-foreground leading-relaxed mb-6 italic">
+                        &ldquo;{item.quote}&rdquo;
+                      </blockquote>
+                    </div>
+
+                    <div className="pt-4 border-t border-border/50 space-y-3">
+                      <div className="flex flex-wrap gap-2">
+                        {item.tags.map((tag) => (
+                          <Badge key={tag} variant="secondary" className="text-xs">
+                            {tag}
+                          </Badge>
+                        ))}
+                      </div>
+                      <div className="flex items-end justify-between gap-2">
+                        <div>
+                          <p className="font-semibold text-foreground">{item.author}</p>
+                          <p className="text-sm text-muted-foreground">{item.role}</p>
+                          <p className="text-xs text-muted-foreground/80">{item.organization}</p>
+                        </div>
+                        <span className="text-xs font-medium text-muted-foreground shrink-0">
+                          {item.date}
+                        </span>
+                      </div>
+                    </div>
+                  </Card>
+                </motion.div>
+              ))}
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
       {/* Contact Section */}
-      <section id="contact" className="py-20 px-4 bg-muted/50">
+      <section id="contact" className="py-20 px-4">
         <div className="container mx-auto max-w-4xl">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
