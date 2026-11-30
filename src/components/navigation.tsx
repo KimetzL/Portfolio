@@ -102,14 +102,15 @@ export function Navigation() {
     >
       <div className="container mx-auto px-4 py-4">
         <div className="flex justify-between items-center">
-          <motion.div
+          <motion.button
+            type="button"
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
-            className="text-xl font-bold cursor-pointer hover:text-primary transition-colors"
+            className="text-xl font-bold cursor-pointer hover:text-primary transition-colors text-left"
             onClick={() => handleNavClick("#home")}
           >
             Kimetz Loroño
-          </motion.div>
+          </motion.button>
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-3 lg:space-x-5">

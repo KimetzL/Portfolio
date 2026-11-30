@@ -34,9 +34,19 @@ Este documento registra los puntos clave acordados para retomar en la próxima s
 
 ---
 
+## 📄 3. Botón de Descarga Directa de CV (PDF)
+
+- [ ] **Incorporar descarga directa del CV en PDF**:
+  - Guardar el currículum actualizado en `public/documents/` (ej. `CV_Kimetz_Lorono.pdf`) en versiones ES / EN o unificado.
+  - Añadir botón *"Descargar CV"* en la barra de navegación superior (`Navigation`) y/o botón secundario en la sección *Hero* junto a *"Contactar"*.
+  - *Extra opcional*: Vista previa rápida en modal antes de la descarga directa.
+
+---
+
 ## 📂 Archivos clave de referencia
 
-- `src/app/projects/[id]/page.tsx` (Contiene `KimunShowcaseSection` y `JobEngineShowcaseSection`)
+- `src/components/kimun-showcase.tsx` (`KimunShowcaseSection`)
+- `src/components/job-engine-showcase.tsx` (`JobEngineShowcaseSection`)
 - `src/components/kimun-dashboard-showcase.tsx` (Dashboard analítico ya terminado y verificado)
 - `public/images/kimun/` (Carpeta de recursos gráficos de Kimün)
 - `public/images/` (Carpeta de recursos generales de proyectos)
