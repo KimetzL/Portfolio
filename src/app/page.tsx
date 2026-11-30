@@ -26,13 +26,7 @@ import {
 import { getFeaturedProjects, getOtherProjects } from "@/data/projects";
 import { ProjectImage } from "@/components/project-image";
 import { useLanguage } from "@/context/language-context";
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselPrevious,
-  CarouselNext,
-} from "@/components/ui/carousel";
+import { ProjectsCarousel } from "@/components/projects-carousel";
 
 const skillIcons: Record<string, React.ReactNode> = {
   Python: <Code className="w-4 h-4" />,
@@ -289,7 +283,7 @@ export default function Home() {
               ))}
             </div>
 
-            {/* Other Projects Carousel (Project 3 placed at the end) */}
+            {/* Other Projects Carousel (Autoplay, progress bar, dots & hover pause) */}
             {(() => {
               const others = getOtherProjects(locale);
               const orderedOthers = [
@@ -297,66 +291,11 @@ export default function Home() {
                 ...others.filter((p) => p.id === 3),
               ];
               return (
-                <Carousel opts={{ align: "start" }} className="w-full">
-                  <CarouselContent className="-ml-6">
-                    {orderedOthers.map((project) => (
-                      <CarouselItem
-                        key={project.id}
-                        className="pl-6 basis-full md:basis-1/2 lg:basis-1/3"
-                      >
-                        <Card className="h-full flex flex-col overflow-hidden hover:shadow-lg transition-shadow">
-                          <div className="aspect-video bg-muted relative overflow-hidden group">
-                            <ProjectImage
-                              src={project.image}
-                              alt={project.title}
-                              className="object-cover group-hover:scale-105 transition-transform duration-300"
-                            />
-                          </div>
-                          <CardHeader>
-                            <CardTitle className="text-xl">{project.title}</CardTitle>
-                            <CardDescription className="line-clamp-3">{project.description}</CardDescription>
-                          </CardHeader>
-                          <CardContent className="mt-auto">
-                            <div className="flex flex-wrap gap-2 mb-4">
-                              {project.technologies.map((tech) => (
-                                <Badge key={tech} variant="outline" className="text-xs">
-                                  {tech}
-                                </Badge>
-                              ))}
-                            </div>
-                            <div className="flex gap-2">
-                              <Button size="sm" asChild>
-                                <a href={`/projects/${project.id}`}>
-                                  {t.projects.learnMore}
-                                  <ExternalLink className="w-4 h-4 ml-2" />
-                                </a>
-                              </Button>
-                              {project.githubUrl ? (
-                                <Button size="sm" variant="outline" asChild>
-                                  <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">
-                                    <Github className="w-4 h-4" />
-                                  </a>
-                                </Button>
-                              ) : project.isConfidential ? (
-                                <span
-                                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium bg-muted/60 text-muted-foreground border border-border/60 self-center"
-                                  title={project.confidentialNotice || (locale === "es" ? "Proyecto confidencial" : "Confidential project")}
-                                >
-                                  <Lock className="w-3 h-3 text-amber-500" />
-                                  {t.projects.confidential}
-                                </span>
-                              ) : null}
-                            </div>
-                          </CardContent>
-                        </Card>
-                      </CarouselItem>
-                    ))}
-                  </CarouselContent>
-                  <div className="flex items-center justify-end gap-2 mt-6">
-                    <CarouselPrevious className="static translate-y-0" />
-                    <CarouselNext className="static translate-y-0" />
-                  </div>
-                </Carousel>
+                <ProjectsCarousel
+                  projects={orderedOthers}
+                  t={t}
+                  locale={locale}
+                />
               );
             })()}
           </motion.div>
