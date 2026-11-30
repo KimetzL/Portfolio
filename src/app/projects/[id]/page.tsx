@@ -38,6 +38,7 @@ import {
 import { getProjectById, getProjects } from "@/data/projects";
 import { ProjectImage } from "@/components/project-image";
 import { KimunDashboardShowcase } from "@/components/kimun-dashboard-showcase";
+import { LinkedInRecruiterShowcase } from "@/components/linkedin-recruiter-showcase";
 import { useLanguage } from "@/context/language-context";
 
 
@@ -2392,6 +2393,11 @@ export default function ProjectPage() {
             {/* Interactive Analytics Dashboard Showcase - Only for Project 4 (Kimün) */}
             {projectId === "4" && (
               <KimunDashboardShowcase />
+            )}
+
+            {/* Interactive Showcase Section - Only for Project 6 (LinkedIn Recruiter Finder) */}
+            {projectId === "6" && (
+              <LinkedInRecruiterShowcase />
             )}
 
           </motion.div>

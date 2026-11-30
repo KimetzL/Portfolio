@@ -265,6 +265,50 @@ export const projectsEs: ProjectDetail[] = [
       "Propuesta técnica de capa NLP/RAG para autoclasificación por carrera",
     ],
   },
+  {
+    id: 6,
+    title: "LinkedIn Recruiter Finder",
+    description:
+      "Extensión de Chrome (Manifest V3) con Side Panel interactivo que automatiza la prospección de ofertas en LinkedIn: detecta recruiters asociados, extrae rangos salariales y recorre listados virtualizados con Auto-Pilot.",
+    longDescription: `
+      LinkedIn Recruiter Finder es una extensión de Chrome desarrollada bajo Manifest V3 en JavaScript puro (ES2022, sin dependencias externas ni bundlers), diseñada para transformar la prospección manual de ofertas en LinkedIn en un flujo estructurado y automatizado desde un Side Panel nativo.
+
+      El núcleo técnico resuelve varios retos complejos de automatización en Single Page Applications (SPA) modernas: LinkedIn utiliza listas virtualizadas que solo montan entre 2 y 4 tarjetas en el DOM simultáneamente, por lo que el motor de Auto-Pilot combina scroll físico, eventos sintéticos wheel/scroll y observación mediante MutationObserver para descubrir y procesar cada oferta sin perder elementos.
+
+      Además, implementa deduplicación estricta por Job ID (extracción de URN) para evitar falsos positivos entre vacantes con el mismo título, interceptación de navegación SPA en fase de captura para inspeccionar paneles sin recargar la página, normalización Unicode (NFKD) para extraer salarios formateados con caracteres matemáticos y paginación automática multicapa con exportación a CSV y respaldo/importación en JSON.
+    `,
+    image: "/images/linkedin-recruiter-finder/banner.png",
+    imageWide: "/images/linkedin-recruiter-finder/banner.png",
+    bannerPosition: "object-center",
+    technologies: ["JavaScript", "Chrome Extensions MV3", "Chrome Storage API", "MutationObserver", "HTML5 / CSS3"],
+    githubUrl: "https://github.com/KimetzL/linkedin-recruiter-finder",
+    demoUrl: "",
+    featured: false,
+    startDate: "Noviembre 2026",
+    endDate: "Noviembre 2026",
+    client: "Proyecto Personal · Open Source",
+    category: "Extensión Chrome & Automatización Web",
+    features: [
+      "Side Panel nativo en Manifest V3 con estadísticas en tiempo real y buscador instantáneo",
+      "Auto-Pilot inteligente con control de velocidad, límite configurable y paginación automática",
+      "Detección de recruiters y equipos de selección con enlaces directos a perfil y mensajería",
+      "Extracción dual de salarios (tarjeta + descripción) con normalización Unicode NFKD",
+      "Modal de detalle completo con copia rápida de descripción y metadatos",
+      "Exportación a CSV y respaldo/importación en JSON con deduplicación automática por Job ID",
+    ],
+    challenges: [
+      "Manejo de listas virtualizadas donde LinkedIn solo mantiene 2-4 tarjetas activas en el DOM",
+      "Deduplicación por URN/Job ID en lugar de título para no omitir vacantes homónimas",
+      "Interceptación de navegación SPA en fase de captura evitando redirecciones fuera del buscador",
+      "Normalización de caracteres matemáticos Unicode usados en rangos salariales",
+      "Detección multicapa del botón de paginación ante cambios dinámicos de clases CSS",
+    ],
+    outcomes: [
+      "Arquitectura modular en Vanilla JS (0 dependencias externas) lista para Chrome MV3",
+      "Procesamiento continuo multipágina sin pérdida de estado ni recargas de pestaña",
+      "Portabilidad total de datos mediante exportación CSV e importación/backup JSON sin duplicados",
+    ],
+  },
 ];
 
 export const projectsEn: ProjectDetail[] = [
@@ -507,6 +551,50 @@ export const projectsEn: ProjectDetail[] = [
       "Active repository of 4,600+ regional vacancies feeding Pizarra Laboral",
       "100% automated daily pipeline under an auditable ethical scraping policy",
       "Technical proposal for an NLP/RAG programme auto-classification layer",
+    ],
+  },
+  {
+    id: 6,
+    title: "LinkedIn Recruiter Finder",
+    description:
+      "Chrome Extension (Manifest V3) with an interactive Side Panel that automates LinkedIn job prospecting: detects hiring recruiters, extracts salary ranges, and traverses virtualized lists via Auto-Pilot.",
+    longDescription: `
+      LinkedIn Recruiter Finder is a Chrome Extension built on Manifest V3 using pure Vanilla JavaScript (ES2022, zero external dependencies or bundlers), engineered to turn manual LinkedIn job prospecting into a structured, automated workflow inside a native Side Panel.
+
+      Its core engineering tackles several tricky challenges in modern Single Page Applications (SPAs): LinkedIn renders job results inside virtualized lists that only keep 2–4 cards mounted in the DOM at once. The Auto-Pilot engine coordinates physical scrolling, synthetic wheel/scroll events, and a MutationObserver to discover and inspect every listing reliably.
+
+      It also implements strict Job ID deduplication (via URN extraction) so postings with identical titles are never skipped, capture-phase SPA navigation interception to inspect job panes without leaving search results, Unicode NFKD normalization for salaries styled with mathematical bold characters, and multi-layer pagination detection alongside CSV export and deduplicated JSON backup/import.
+    `,
+    image: "/images/linkedin-recruiter-finder/banner.png",
+    imageWide: "/images/linkedin-recruiter-finder/banner.png",
+    bannerPosition: "object-center",
+    technologies: ["JavaScript", "Chrome Extensions MV3", "Chrome Storage API", "MutationObserver", "HTML5 / CSS3"],
+    githubUrl: "https://github.com/KimetzL/linkedin-recruiter-finder",
+    demoUrl: "",
+    featured: false,
+    startDate: "November 2026",
+    endDate: "November 2026",
+    client: "Personal Project · Open Source",
+    category: "Chrome Extension & Browser Automation",
+    features: [
+      "Native Manifest V3 Side Panel with live stats and instant filtering",
+      "Smart Auto-Pilot with configurable pacing, max-job cap, and automatic pagination",
+      "Recruiter and hiring-team detection with direct profile and messaging links",
+      "Dual-source salary extraction (card + description) with Unicode NFKD normalization",
+      "Full job detail modal with one-click description copy",
+      "CSV export and JSON backup/import with automatic Job ID deduplication",
+    ],
+    challenges: [
+      "Handling virtualized lists where LinkedIn only mounts 2–4 cards in the DOM at a time",
+      "URN/Job ID deduplication instead of title matching to prevent false skips",
+      "Capture-phase SPA navigation interception to inspect panes without full-page redirects",
+      "Normalizing mathematical Unicode characters embedded in salary strings",
+      "Multi-layer pagination button detection resilient to obfuscated CSS class changes",
+    ],
+    outcomes: [
+      "Modular Vanilla JS architecture (zero dependencies) compliant with Chrome MV3",
+      "Continuous multi-page prospecting without state loss or tab reloads",
+      "Full data portability via CSV export and deduplicated JSON backup/import",
     ],
   },
 ];
